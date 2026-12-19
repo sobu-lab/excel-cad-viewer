@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
@@ -10,17 +10,20 @@ import basicSsl from '@vitejs/plugin-basic-ssl';
 // Base path: localhost dev stays at '/', GitHub Pages project site is
 // built with VITE_BASE=/excel-cad-viewer/ (see deploy-pages.yml).
 // Code must reference public assets via import.meta.env.BASE_URL.
-export default defineConfig({
-  base: process.env.VITE_BASE ?? '/',
-  plugins: [react(), basicSsl()],
-  server: {
-    host: 'localhost',
-    port: 3000,
-    strictPort: true,
-  },
-  preview: {
-    host: 'localhost',
-    port: 3000,
-    strictPort: true,
-  },
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, '.', 'VITE_');
+  return {
+    base: env.VITE_BASE ?? '/',
+    plugins: [react(), basicSsl()],
+    server: {
+      host: 'localhost',
+      port: 3000,
+      strictPort: true,
+    },
+    preview: {
+      host: 'localhost',
+      port: 3000,
+      strictPort: true,
+    },
+  };
 });
