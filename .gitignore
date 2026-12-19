@@ -4,3 +4,4 @@ public/occt-import-js.wasm
 public/assets/icon-*.png
 public/samples/cube.step
 *.local
+public/samples/muse.stl
