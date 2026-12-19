@@ -32,6 +32,19 @@ export default function App() {
     }
   }, []);
 
+  const loadSample = useCallback(async () => {
+    try {
+      const url = `${import.meta.env.BASE_URL}samples/cube.step`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`サンプルの取得に失敗しました (${res.status})`);
+      const blob = await res.blob();
+      await loadFile(new File([blob], 'cube.step'));
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      setStatus('サンプルの読み込みに失敗しました。');
+    }
+  }, [loadFile]);
+
   const onWrite = async () => {
     if (!stats) return;
     setError('');
@@ -80,7 +93,10 @@ export default function App() {
             e.target.value = '';
           }}
         />
-      </label>
+      </label>{' '}
+      <button type="button" onClick={() => void loadSample()} disabled={busy}>
+        サンプル（cube.step / 18KB）を開く
+      </button>
 
       <p className="status">{busy ? '処理中…' : status}</p>
       {error && <p className="error">{error}</p>}
