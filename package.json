@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "occt-import-js": "^0.0.23",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/office-js": "^1.0.618",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0"
+  },
+  "name": "excel-cad-viewer",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/copy-wasm.mjs && node scripts/generate-icons.mjs && tsc --noEmit && vite build",
+    "copy-wasm": "node scripts/copy-wasm.mjs",
+    "dev": "node scripts/copy-wasm.mjs && node scripts/generate-icons.mjs && vite",
+    "postinstall": "node scripts/copy-wasm.mjs && node scripts/generate-icons.mjs",
+    "preview": "vite preview --port 3000",
+    "typecheck": "tsc --noEmit",
+    "generate-icons": "node scripts/generate-icons.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
