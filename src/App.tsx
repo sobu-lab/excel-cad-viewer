@@ -70,7 +70,9 @@ export default function App() {
         ファイルを選択
         <input
           type="file"
-          accept=".step,.stp,.iges,.igs,.brep,.brp"
+          // No accept attribute: iOS Safari greys out files whose
+          // extension/MIME it does not recognise (e.g. .stp), making
+          // them unselectable. Extension is validated in parseCadFile.
           hidden
           onChange={(e) => {
             const file = e.target.files?.[0];
