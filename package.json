@@ -18,10 +18,10 @@
   "name": "excel-cad-viewer",
   "private": true,
   "scripts": {
-    "build": "node scripts/copy-wasm.mjs && node scripts/generate-icons.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/copy-wasm.mjs && node scripts/generate-icons.mjs && node scripts/copy-sample.mjs && tsc --noEmit && vite build",
     "copy-wasm": "node scripts/copy-wasm.mjs",
-    "dev": "node scripts/copy-wasm.mjs && node scripts/generate-icons.mjs && vite",
-    "postinstall": "node scripts/copy-wasm.mjs && node scripts/generate-icons.mjs",
+    "dev": "node scripts/copy-wasm.mjs && node scripts/generate-icons.mjs && node scripts/copy-sample.mjs && vite",
+    "postinstall": "node scripts/copy-wasm.mjs && node scripts/generate-icons.mjs && node scripts/copy-sample.mjs",
     "preview": "vite preview --port 3000",
     "typecheck": "tsc --noEmit",
     "generate-icons": "node scripts/generate-icons.mjs"
